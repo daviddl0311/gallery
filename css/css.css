@@ -1,0 +1,305 @@
+* {
+    padding: 0;
+    border: 0;
+    margin: 0;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'BR Shape', sans-serif;
+}
+button {
+    font-family: 'BR Shape', sans-serif;
+}
+h1 {
+    font-size: clamp(1.8em, 3vw ,3.3em);
+}
+
+.container {
+    width: clamp(300px, 70vw, 1300px);
+}
+.grid {
+    display: grid;
+}
+.center-grid {
+    place-content: center;
+}
+.flex {
+    display: flex;
+}
+.flex-column {
+    flex-direction: column;
+}
+.center-flex {
+    justify-content: center;
+    align-items: center;
+}
+.center-align {
+    text-align: center;
+}
+
+.gap {
+    gap: 1rem;
+}
+.gap2 {
+    gap: 1.2rem;
+}
+.gap3 {
+    gap: 4rem;
+}
+.gap4 {
+    gap: 5rem;
+}
+.gap5 {
+    gap: .5rem;
+}
+.gap6 {
+    gap: 1.7rem;
+}
+
+/* INFORMACION */
+.info {
+    padding-block: 6rem;
+    color: #fff;
+    background: linear-gradient(-20deg, rgb(102, 196, 233), rgb(219, 75, 219), rgb(219, 12, 47));
+}
+.sub-title {
+    font-size: clamp(15px, 3vw, 20px);
+    font-weight: 400;
+}
+.btn-info {
+    padding: .7rem 1.5rem;
+    color: rgb(219, 12, 47);
+    background-color: #fff;
+    border-radius: 10px;
+    font-size: clamp(12px, 3vw, 14px);
+    transition: all .3s ease-in-out;
+    cursor: pointer;
+}
+.btn-info:hover {
+    opacity: 0.9;
+}
+
+/* MAIN */
+.main {
+    position: relative
+}
+
+/* GALLERY */
+.gallery {
+    padding-block: 6rem;
+    background-color: #fff;
+}
+.sub-title2 {
+    color: #000;
+    font-size: clamp(20px, 3vw, 30px);
+}
+.grid-column-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+.item {
+    width: 100%;
+    height: 220px;
+    cursor: pointer;
+    overflow: hidden;
+    border-radius: 10px;
+    position: relative;
+    background-color: #000000;
+}
+.item-text {
+    left: 20px;
+    bottom: 20px;
+    font-size: 15px;
+    position: absolute;
+    opacity: 0;
+    color: #fff;
+    transition: opacity .3s ease-in-out;
+}
+.item-img {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transition: all .3s ease-in-out;
+}
+.item:hover {
+    .item-img {
+        transform: scale(1.1);
+        opacity: .7;
+    }
+    .item-text {
+        opacity: 1;
+    }
+}
+
+/* SHOW GALLERY */
+.show-gallery {
+    /* display: none; */
+    /* opacity: 0; */
+    z-index: -1;
+    position: absolute;
+    transition: opacity .3s ease-in-out;
+}
+.scale-in-center {
+	-webkit-animation: scale-in-center 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+	        animation: scale-in-center 0.5s cubic-bezier(0.250, 0.460, 0.450, 0.940) both;
+}
+@-webkit-keyframes scale-in-center {
+  0% {
+    -webkit-transform: scale(0);
+            transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes scale-in-center {
+  0% {
+    -webkit-transform: scale(0);
+            transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    -webkit-transform: scale(1);
+            transform: scale(1);
+    opacity: 1;
+  }
+}
+.show-gallery > div {
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    background-color: #000000d3;
+}
+.grid-column-2 {
+    grid-template-columns: repeat(3, 1fr);
+}
+.my-img {
+    position: relative;
+}
+.my-img > img {
+    width: 600px;
+    height: 400px;
+}
+
+#btnLeft {
+    position: absolute;
+    top: 50%;
+    bottom: 50%;
+    left: 5%;
+    z-index: 2;
+}
+#btnRight {
+    position: absolute;
+    top: 50%;
+    bottom: 50%;
+    right: 5%;
+    z-index: 2;
+}
+#img {
+    border-radius: 10px;
+}   
+
+.fa-arrow-left,
+.fa-arrow-right {
+    font-size: clamp(25px, 3vw, 30px);
+}
+#x-mark, #antes, #despues {
+    color: #fff;
+    background-color: transparent;
+    cursor: pointer;
+    transition: all .3s ease-in-out;
+}
+#antes, #despues {
+    padding: 1rem;
+    border-radius: 50%; 
+}
+#antes:focus,
+#despues:focus {
+    border: 1px solid rgb(69, 255, 255);
+}
+#x-mark {
+    position: absolute;
+    right: 40px;
+    top: 40px;
+    font-size: clamp(25px, 3vw, 30px);
+}
+#antes:hover, #despues:hover {
+    color: rgb(69, 255, 255);
+}
+#x-mark:hover {
+    color: rgb(253, 92, 119);
+}
+
+#title-img, #text-img, #largo {
+    color: #fff;
+}
+#text-img, #largo {
+    font-size: clamp(13px, 3vw, 15px);
+}
+
+@media (width < 1200px) {
+    .grid-column-4 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .my-img > img {
+        width: 500px;
+        height: 400px;
+    }
+}
+
+@media (width < 900px) {
+    .grid-column-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .my-img > img {
+        width: 400px;
+        height: 300px;
+    }
+
+    #btnLeft {
+        position: absolute;
+        top: 50%;
+        bottom: 50%;
+        left: 10%;
+        z-index: 2;
+    }
+    #btnRight {
+        position: absolute;
+        top: 50%;
+        bottom: 50%;
+        right: 10%;
+        z-index: 2;
+    }
+}
+
+@media (width < 600px) {
+    .grid-column-4 {
+        grid-template-columns: repeat(1, 1fr);
+    }
+
+    .my-img > img {
+        width: 300px;
+        height: 220px;
+    }
+
+    #btnLeft {
+        position: absolute;
+        top: 50%;
+        bottom: 50%;
+        left: 16%;
+        z-index: 2;
+    }
+    #btnRight {
+        position: absolute;
+        top: 50%;
+        bottom: 50%;
+        right: 16%;
+        z-index: 2;
+    }
+}
